@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Merry Christmas ✨ 星耀圣诞树</title>
+  <meta name="description" content="一棵为你点亮的 3D 璀璨星耀圣诞树 — 拖拽旋转、切换梦幻主题、一键绽放星海、定制专属圣诞祝福。" />
+  <meta property="og:title" content="Merry Christmas ✨ 星耀圣诞树" />
+  <meta property="og:description" content="点开看一棵为你点亮的璀璨 3D 圣诞树，附带八音盒旋律与专属祝福。" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body data-theme="gold">
+  <!-- Main full-bleed interactive 3D canvas -->
+  <canvas id="scene" aria-label="Interactive 3D Christmas Tree"></canvas>
+
+  <!-- Subtle vignette & radial atmosphere overlay -->
+  <div class="vignette" aria-hidden="true"></div>
+
+  <!-- Top greeting header -->
+  <header class="hero-header" id="heroHeader">
+    <div class="eyebrow">WINTER SOLSTICE · 2026</div>
+    <h1 class="title" id="greetingTitle">Merry Christmas</h1>
+    <p class="subtitle" id="greetingSubtitle">愿星光与暖意落满你的整个冬夜</p>
+    <div class="recipient-pill hidden" id="recipientPill">
+      <span class="pill-dot"></span>
+      <span id="recipientText">To: You</span>
+    </div>
+  </header>
+
+  <!-- Floating interaction hint -->
+  <div class="hint-toast" id="hintToast">
+    拖动旋转视角 · 双击或点击天空放飞许愿流星
+  </div>
+
+  <!-- Bottom floating glassmorphic control dock -->
+  <nav class="control-dock" id="controlDock" aria-label="Christmas Tree Controls">
+    <button class="dock-btn active" id="btnMorph" title="星海绽放 / 汇聚圣诞树">
+      <span class="btn-icon">✨</span>
+      <span class="btn-label" id="morphLabel">星海绽放</span>
+    </button>
+
+    <button class="dock-btn" id="btnWish" title="放飞许愿流星">
+      <span class="btn-icon">🌠</span>
+      <span class="btn-label">许愿流星</span>
+    </button>
+
+    <div class="dock-divider" aria-hidden="true"></div>
+
+    <div class="theme-switcher" role="group" aria-label="切换主题配色">
+      <button class="theme-dot active" data-theme-pick="gold" title="香槟鎏金 · Champagne Gold"></button>
+      <button class="theme-dot" data-theme-pick="aurora" title="极光冰晶 · Frosted Aurora"></button>
+      <button class="theme-dot" data-theme-pick="rose" title="玫瑰丝绒 · Rose Velvet"></button>
+    </div>
+
+    <div class="dock-divider" aria-hidden="true"></div>
+
+    <button class="dock-btn" id="btnMusic" title="八音盒旋律开关">
+      <span class="btn-icon" id="musicIcon">🎵</span>
+      <span class="btn-label" id="musicLabel">八音盒</span>
+    </button>
+
+    <button class="dock-btn" id="btnShare" title="定制专属祝福链接">
+      <span class="btn-icon">🎁</span>
+      <span class="btn-label">定制送人</span>
+    </button>
+
+    <button class="dock-btn icon-only" id="btnZen" title="沉浸纯净模式">
+      <span class="btn-icon">👁️</span>
+    </button>
+  </nav>
+
+  <!-- Exit Zen Mode floating button -->
+  <button class="zen-exit hidden" id="btnZenExit" title="退出纯净模式">
+    显示控制栏
+  </button>
+
+  <!-- Share / Custom Greeting Modal -->
+  <div class="modal-backdrop hidden" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="shareModalTitle">定制专属圣诞祝福</h2>
+          <p class="modal-desc">生成专属链接发给朋友，打开即可看到你的定制祝福与主题</p>
+        </div>
+        <button class="modal-close" id="btnCloseModal" aria-label="关闭">&times;</button>
+      </div>
+
+      <div class="modal-body">
+        <label class="field">
+          <span>收件人称呼（选填）</span>
+          <input type="text" id="inputTo" maxlength="24" placeholder="例如：小张 / Bestie / 亲爱的" />
+        </label>
+
+        <label class="field">
+          <span>祝福语（选填）</span>
+          <input type="text" id="inputMsg" maxlength="60" placeholder="例如：愿你平安喜乐，万事胜意 ✨" />
+        </label>
+
+        <div class="share-preview-box">
+          <div class="preview-label">专属分享链接</div>
+          <div class="preview-url" id="shareUrlOutput"></div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button class="secondary-btn" id="btnPreviewApply">立即预览</button>
+        <button class="primary-btn" id="btnCopyLink">复制链接发给 TA</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy confirmation toast -->
+  <div class="toast hidden" id="copyToast">✨ 专属祝福链接已复制，快发给 TA 吧！</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
